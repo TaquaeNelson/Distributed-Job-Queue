@@ -20,3 +20,13 @@ A manual HTTP POST to `/jobs` submitted a sum task with numbers `[2, 3, 5]`, pri
 A pytest fixture-scope deprecation warning was observed. A subsequent configuration-only change sets function scope explicitly; rerun the tests after rebuilding to confirm the warning is resolved.
 
 This is a local validation record, not a production benchmark, load test, or security audit.
+
+## Dashboard validation — December 9, 2026
+
+Browser screenshots from the local Docker environment confirmed the dashboard introduced in commit `b8097d1` loaded and displayed live queue counts. Three manual scenarios were successful:
+
+- Sum: `[2, 3, 5]` returned `10`, status succeeded, attempt 1 of 3.
+- Echo: the submitted message `Hello, queue!` was returned unchanged, status succeeded, attempt 1 of 3.
+- Intentional failure: status dead after 3 of 3 attempts, with the error `Demonstration failure`. The dead-letter metric increased to 1.
+
+The recent-submissions table displayed all three jobs. These manual checks supplement the four automated backend tests reported above. Automated tests have not been rerun on the dashboard revision; mobile layout and browser compatibility have not been independently tested.
