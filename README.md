@@ -8,7 +8,7 @@ Requires Docker with Compose (or Python 3.12 and a local Redis 7 server). No pai
 
     docker compose up --build --scale worker=3
 
-Open http://localhost:8000/docs to submit jobs and inspect their status. Example POST /jobs body:
+Open http://localhost:8000 for the QueueFlow dashboard, including live queue counts, job submission, status inspection and browser-session history. The original Swagger API remains at http://localhost:8000/docs. No external frontend services or build tools are required. Example POST /jobs body:
 
     {"task":"sum","payload":{"numbers":[2,3,5]},"priority":5,"max_attempts":3}
 

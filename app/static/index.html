@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueueFlow | Distributed Job Queue</title>
+<link rel="stylesheet" href="/static/dashboard.css">
+<script src="/static/dashboard.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="logo" aria-hidden="true">Q</span><div><strong>QueueFlow</strong><small>Distributed job processing</small></div></div><nav><a href="/" aria-current="page">Overview</a><a href="/docs">API reference ↗</a><span id="health" class="connection" role="status">Connecting</span></nav></header>
+<main>
+<section class="hero"><div><div class="eyebrow">OPERATIONS / OVERVIEW</div><h1>Job queue dashboard</h1><p>Submit tasks, track execution, and monitor the state of your distributed workers.</p></div><div class="hero-side"><span class="live-dot"></span> Auto-refresh every 2 seconds<br><small id="updated">Awaiting metrics</small></div></section>
+<section class="metrics" aria-label="Queue metrics">
+<article class="metric"><span class="metric-label">Queued</span><strong id="ready">—</strong><small>Awaiting a worker</small><span class="glyph blue">↗</span></article>
+<article class="metric"><span class="metric-label">Running</span><strong id="running">—</strong><small>Active reservations</small><span class="glyph blue">◉</span></article>
+<article class="metric success"><span class="metric-label">Succeeded</span><strong id="succeeded">—</strong><small>Completed tasks</small><span class="glyph green">✓</span></article>
+<article class="metric"><span class="metric-label">Retrying</span><strong id="delayed">—</strong><small>Scheduled attempts</small><span class="glyph amber">↻</span></article>
+<article class="metric"><span class="metric-label">Dead letter</span><strong id="dead">—</strong><small>Attempts exhausted</small><span class="glyph red">!</span></article>
+</section>
+<div class="workspace">
+<section class="panel"><div class="panel-heading"><span class="section-icon">+</span><div><h2>Submit a job</h2><p>Configure a task and send it to the queue.</p></div></div>
+<form id="submit-form"><label for="task">Task type</label><select id="task"><option value="sum">Sum — calculate a total</option><option value="echo">Echo — return a payload</option><option value="fail">Fail — demonstrate retry handling</option></select>
+<label for="payload">JSON payload</label><textarea id="payload" rows="5" spellcheck="false">{"numbers": [2, 3, 5]}</textarea>
+<div class="form-row"><div><label for="priority">Priority (0–10)</label><input id="priority" type="number" min="0" max="10" value="5" required></div><div><label for="attempts">Maximum attempts</label><input id="attempts" type="number" min="1" max="5" value="3" required></div></div>
+<p class="hint">Higher priority runs first. Equal priorities use FIFO ordering.</p><button id="submit-btn" type="submit">Submit job <span>→</span></button><p id="submit-message" class="message" role="status"></p></form></section>
+<section class="panel"><div class="panel-heading"><span class="section-icon">◎</span><div><h2>Job inspector</h2><p>Look up any job or follow a new submission.</p></div></div>
+<form id="lookup-form" class="lookup"><label class="sr-only" for="job-id">Job ID</label><input id="job-id" placeholder="Enter a job ID" required><button type="submit" class="secondary">Track</button></form>
+<div id="inspector" class="empty"><div class="empty-icon">◎</div><h3>No job selected</h3><p>Submit a task or enter an existing job ID to inspect its execution.</p></div>
+</section></div>
+<section class="panel activity"><div class="panel-heading"><span class="section-icon">≡</span><div><h2>Recent submissions</h2><p>Jobs submitted or tracked in this browser session.</p></div></div><div class="table-wrap"><table><thead><tr><th>Job ID</th><th>Task</th><th>Priority</th><th>Attempts</th><th>Status</th></tr></thead><tbody id="history"><tr><td colspan="5" class="muted">No jobs tracked yet.</td></tr></tbody></table></div></section>
+<footer><span>QueueFlow · FastAPI + Redis</span><span>Local development dashboard · <a href="/docs">Explore the API</a></span></footer>
+</main></body></html>

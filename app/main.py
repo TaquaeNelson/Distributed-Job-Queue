@@ -1,5 +1,8 @@
 from contextlib import asynccontextmanager
 from typing import Literal
+from pathlib import Path
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from app.queue import Queue
@@ -11,6 +14,13 @@ async def lifespan(app):
     await app.state.queue.redis.aclose()
 
 app = FastAPI(title="Distributed Job Queue", lifespan=lifespan)
+
+STATIC = Path(__file__).parent / "static"
+app.mount("/static", StaticFiles(directory=STATIC), name="static")
+
+@app.get("/", include_in_schema=False)
+async def dashboard():
+    return FileResponse(STATIC / "index.html")
 
 class Submission(BaseModel):
     task: Literal["sum", "echo", "fail"]
