@@ -1,8 +1,7 @@
-# FastAPI: framework used to create our HTTP API.
 fastapi==0.115.0
-
-# Uvicorn: development server used to run the FastAPI application.
 uvicorn[standard]==0.30.6
-
-# Pydantic: validates request bodies and typed models.
 pydantic==2.9.2
+redis==5.2.1
+pytest==8.3.5
+pytest-asyncio==0.25.3
+httpx==0.28.1
